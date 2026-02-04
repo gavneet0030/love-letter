@@ -1,0 +1,124 @@
+body {
+    background-color: #fff0f3;
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Dancing Script', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.envlope-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+#envelope {
+    position: relative;
+    width: 320px;
+    height: 230px;
+    border: 2px solid #000;
+    background-color: #fdfcf0;
+    z-index: 1;
+    transition: all 1s ease-in-out;
+    overflow: hidden; 
+}
+
+#envelope.open {
+    transform: translateX(160px); 
+    overflow: visible; 
+}
+
+.flap {
+    position: absolute;
+    top: -2px; left: -2px;
+    border-left: 162px solid transparent;
+    border-right: 162px solid transparent;
+    border-top: 125px solid #fdfcf0;
+    z-index: 5;
+    transform-origin: top;
+    transition: transform 0.5s ease;
+    filter: drop-shadow(0px 2px 0px #000);
+}
+
+.pocket {
+    position: absolute;
+    bottom: -2px; left: -2px;
+    border-left: 162px solid #fdfcf0;
+    border-right: 162px solid #fdfcf0;
+    border-bottom: 115px solid #f9f7e8;
+    border-top: 115px solid transparent;
+    z-index: 4;
+    filter: drop-shadow(0px -1px 0px #000);
+}
+
+
+.letter {
+    position: absolute;
+    background-color: #fff;
+    width: 90%;
+    margin: 0 5%;
+    height: 180px; 
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 25px;
+    box-sizing: border-box;
+    z-index: 2;
+    transition: all 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+    opacity: 0;
+}
+
+.open .letter {
+    opacity: 1;
+    transform: translateY(-320px) translateX(-460px) rotate(-3deg);
+    height: 480px; 
+    width: 380px;
+    z-index: 10;
+    box-shadow: 20px 20px 50px rgba(0,0,0,0.25);
+}
+
+.message {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: #000;
+    text-align: center;
+    font-weight: 700; 
+    text-rendering: optimizeLegibility;
+}
+
+.words.line1 {
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: #d9534f;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#envelope:after {
+    content: "❤️";
+    position: absolute;
+    top: 55%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.8rem;
+    z-index: 6;
+    color: #d9534f;
+}
+.open#envelope:after { opacity: 0; }
+
+.heart-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: -1;
+    animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+.reset { position: absolute; bottom: 50px; width: 100%; text-align: center; }
+.reset button { padding: 12px 30px; border: 2px solid #000; background: white; cursor: pointer; font-weight: bold; margin: 0 10px; font-size: 1rem; }
